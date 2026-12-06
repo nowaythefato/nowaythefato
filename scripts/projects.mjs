@@ -105,12 +105,22 @@ export function diagram(theme) {
   const box = (x, y, w, h, rx, fill, stroke) =>
     `<rect x="${num(x)}" y="${num(y)}" width="${w}" height="${h}" rx="${rx}" ${paint('fill', fill)} ${paint('stroke', stroke)}/>`;
 
+  // Small dashes travel along the lines, from the banks to the single format. The shift equals
+  // the dash pattern (32), so the loop has no jump. Without motion they stay hidden.
+  svg.css +=
+    `.f{fill:none;stroke:${theme.accentInk};stroke-width:2.8;stroke-linecap:round;stroke-dasharray:2 30;opacity:0;animation:flow 2.4s linear infinite}` +
+    Array.from({ length: 9 }, (_, i) => `.f${i}{animation-delay:${num(-i * 0.3, 1)}s}`).join('') +
+    '@keyframes flow{from{stroke-dashoffset:0;opacity:.9}to{stroke-dashoffset:-32;opacity:.9}}' +
+    '@media (prefers-reduced-motion:reduce){.f{animation:none}}';
+
   for (let i = 0; i < 8; i++) {
     const y = node.top + i * (node.h + node.gap);
     const cy = y + node.h / 2;
     const start = node.x + node.w;
+    const curve = `M${start} ${cy}C${start + 100} ${cy} ${hub.x - 100} ${mid} ${hub.x} ${mid}`;
     svg.add(
-      `<path d="M${start} ${cy}C${start + 100} ${cy} ${hub.x - 100} ${mid} ${hub.x} ${mid}" fill="none" ${paint('stroke', theme.lineStrong)}/>`,
+      `<path d="${curve}" fill="none" ${paint('stroke', theme.lineStrong)}/>`,
+      `<path class="f f${i}" d="${curve}"/>`,
       box(node.x, y, node.w, node.h, 8, theme.bgElev, theme.lineStrong),
       svg.text(`BANK ${String(i + 1).padStart(2, '0')}`, { ...text, x: 18, y: cy + 8, fill: theme.ink2 }),
       `<path d="M${start - 40} ${cy - 7}h24M${start - 40} ${cy}h24M${start - 33} ${cy + 7}h17" fill="none" stroke="${theme.ink3}" stroke-width="1.8" stroke-linecap="round"/>`,
@@ -119,6 +129,7 @@ export function diagram(theme) {
 
   svg.add(
     `<path d="M${hub.x + hub.w} ${mid}H${out.x}" fill="none" stroke="${theme.accentInk}" stroke-width="2"/>`,
+    `<path class="f f8" d="M${hub.x + hub.w} ${mid}H${out.x}"/>`,
     box(hub.x, hub.y, hub.w, hub.h, 8, theme.bgElev, theme.accentInk),
     box(hub.x, hub.y, hub.w, hub.h, 8, theme.accentSoft, theme.accentInk),
     `<rect x="${hub.x + 10}" y="${hub.y + 10}" width="${hub.w - 20}" height="${hub.h - 20}" rx="4" fill="none" stroke="${theme.accentInk}" stroke-opacity="0.6" stroke-dasharray="4 4"/>`,

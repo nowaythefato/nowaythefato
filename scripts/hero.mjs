@@ -13,13 +13,7 @@ export function hero(theme) {
     'Arthur Henrique. Software Engineer. End-to-end web apps: from the interface to the database, deployed to the cloud.',
   );
 
-  svg.defs.push(
-    `<radialGradient id="glow"><stop offset="0" stop-color="${theme.accent}" stop-opacity="${theme.glow}"/><stop offset="1" stop-color="${theme.accent}" stop-opacity="0"/></radialGradient>`,
-  );
-  svg.add(
-    `<ellipse cx="668" cy="146" rx="176" ry="140" fill="url(#glow)"/>`,
-    asciiField(svg, theme, { width: WIDTH, height: HEIGHT, quietBelow: 200 }),
-  );
+  svg.add(asciiField(svg, theme, { width: WIDTH, height: HEIGHT, quietBelow: 200 }));
 
   // Name, on a single line: upright first name, italic surname, accent period
   const name = { size: 108, y: 94, tracking: -0.025 };
