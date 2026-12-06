@@ -14,7 +14,7 @@ I'm a Junior Software Engineer (Full-Stack) at CREDFLEX and a Computer Science s
 
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/title-projects-dark.svg"><img src="./assets/title-projects-light.svg" width="100%" alt="Featured projects"></picture></p>
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-atlascorban-dark.svg"><img src="./assets/project-atlascorban-light.svg" width="100%" alt="Project 1 of 3: AtlasCorban. CREDFLEX, Full-stack developer."></picture></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-atlascorban-dark.svg"><img src="./assets/project-atlascorban-light.svg" width="100%" alt="Project 1 of 3: AtlasCorban. CREDFLEX, Software Engineer."></picture></p>
 
 A CRM for loan proposals, from customer intake to the bank's answer, used by CREDFLEX and its partners. I own the workflow automation and the entire bank integration layer.
 

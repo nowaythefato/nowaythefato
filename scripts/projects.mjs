@@ -7,7 +7,7 @@ export const projects = [
   {
     slug: 'atlascorban',
     name: 'AtlasCorban',
-    kind: 'CREDFLEX · Full-stack developer',
+    kind: 'CREDFLEX · Software Engineer',
     metrics: [
       { value: '300+', lines: ['concurrent users', 'at peak'] },
       { value: '8+', lines: ['banks integrated', 'via API'] },
