@@ -1,58 +1,51 @@
-<div align="center">
+<!-- Images are generated: edit scripts/ and run `npm run build`. -->
 
-<!-- ── TERMINAL SESSION (boot → ascii → whoami → sobre-mim → stack → contact → exit, em loop) ── -->
+<p><a href="https://arthurmartins.twostack.com.br"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg"><img src="./assets/hero-light.svg" width="100%" alt="Arthur Henrique, Software Engineer. End-to-end web apps: from the interface to the database, deployed to the cloud. Opens the portfolio."></picture></a></p>
 
-<img src="./assets/terminal-session.svg" alt="Terminal animado em loop: boot do sistema, avatar em ASCII art, whoami (nome, cargo, stack, local, status), sobre mim (CRM de consignado, formação Etec Amim Jundi, cursando Ciência da Computação), stack com logos, contatos e exit" width="100%" />
+<p><a href="https://arthurmartins.twostack.com.br"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/button-portfolio-dark.svg"><img src="./assets/button-portfolio-light.svg" width="33.3%" alt="Portfolio"></picture></a><a href="https://linkedin.com/in/arthur-henrique-351386213"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/button-linkedin-dark.svg"><img src="./assets/button-linkedin-light.svg" width="33.3%" alt="LinkedIn"></picture></a><a href="mailto:arthur.martins11@outlook.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/button-email-dark.svg"><img src="./assets/button-email-light.svg" width="33.3%" alt="Email"></picture></a></p>
 
-<br><br>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/title-about-dark.svg"><img src="./assets/title-about-light.svg" width="100%" alt="About me"></picture></p>
 
-─────────────────────────────────────────────────────
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/about-facts-dark.svg"><img src="./assets/about-facts-light.svg" width="100%" alt="Base: Osvaldo Cruz, SP, Brazil. Focus: Full-stack web and cloud. Availability: Open to freelance projects."></picture></p>
 
-<!-- ── STACK (badges clicáveis) ──────────────────────────────── -->
+I'm Arthur, a full-stack developer. I build interfaces in React and services in Node.js and TypeScript, store data in PostgreSQL, MongoDB and Redis, and ship everything with Docker and AWS.
 
-**`// backend`**
+I'm a Junior Software Engineer (Full-Stack) at CREDFLEX and a Computer Science student at UNIFAI (expected 2027), with a technical degree in Systems Development from Etec Amim Jundi.
 
-[![Node.js](https://img.shields.io/badge/Node.js-0D1117?style=for-the-badge&logo=nodedotjs&logoColor=00FF41)](https://nodejs.org)
-[![Express](https://img.shields.io/badge/Express-0D1117?style=for-the-badge&logo=express&logoColor=00FF41)](https://expressjs.com)
-[![Redis](https://img.shields.io/badge/Redis-0D1117?style=for-the-badge&logo=redis&logoColor=00FF41)](https://redis.io)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-0D1117?style=for-the-badge&logo=postgresql&logoColor=00FF41)](https://www.postgresql.org)
-[![Prisma](https://img.shields.io/badge/Prisma-0D1117?style=for-the-badge&logo=prisma&logoColor=00FF41)](https://www.prisma.io)
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/title-projects-dark.svg"><img src="./assets/title-projects-light.svg" width="100%" alt="Featured projects"></picture></p>
 
-**`// frontend`**
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-atlascorban-dark.svg"><img src="./assets/project-atlascorban-light.svg" width="100%" alt="Project 1 of 3: AtlasCorban. CREDFLEX, Full-stack developer."></picture></p>
 
-[![React](https://img.shields.io/badge/React-0D1117?style=for-the-badge&logo=react&logoColor=00FF41)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-0D1117?style=for-the-badge&logo=typescript&logoColor=00FF41)](https://www.typescriptlang.org)
+A CRM for loan proposals, from customer intake to the bank's answer, used by CREDFLEX and its partners. I own the workflow automation and the entire bank integration layer.
 
-**`// cloud & devops`**
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/highlights-atlascorban-dark.svg"><img src="./assets/highlights-atlascorban-light.svg" width="100%" alt="300+ concurrent users at peak. 8+ banks integrated via API. 2,000+ contracts per day."></picture></p>
 
-[![Docker](https://img.shields.io/badge/Docker-0D1117?style=for-the-badge&logo=docker&logoColor=00FF41)](https://www.docker.com)
-[![AWS](https://img.shields.io/badge/AWS-0D1117?style=for-the-badge&logo=amazonwebservices&logoColor=00FF41)](https://aws.amazon.com)
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/diagram-atlascorban-dark.svg"><img src="./assets/diagram-atlascorban-light.svg" width="100%" alt="Diagram: Bank 01 to Bank 08 feed into an integration layer, which outputs a single format."></picture></p>
 
-─────────────────────────────────────────────────────
+<p><a href="https://smartprice.twostack.com.br"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-smartprice-dark.svg"><img src="./assets/project-smartprice-light.svg" width="100%" alt="Project 2 of 3: SmartPrice. Web app by TwoStack. Opens smartprice.twostack.com.br."></picture></a></p>
 
-<!-- ── GITHUB STATS ──────────────────────────────────────────── -->
+Compares the price of your shopping list across nearby supermarkets and shows where you save the most, including whether it's worth splitting the purchase between stores.
 
-**`// github stats`**
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/highlights-smartprice-dark.svg"><img src="./assets/highlights-smartprice-light.svg" width="100%" alt="Nearby-store comparison. Split-purchase analysis. Price-drop alerts."></picture></p>
 
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=nowaythefato&show_icons=true&hide_border=true&bg_color=0D1117&title_color=00FF41&icon_color=00FF41&text_color=C9D1D9&ring_color=00FF41" alt="Estatísticas do GitHub de nowaythefato" />
-<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=nowaythefato&layout=compact&hide_border=true&bg_color=0D1117&title_color=00FF41&text_color=C9D1D9" alt="Linguagens mais usadas por nowaythefato" />
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-gr-acessorios-dark.svg"><img src="./assets/project-gr-acessorios-light.svg" width="100%" alt="Project 3 of 3: GR Acessórios. Full e-commerce."></picture></p>
 
-<br><br>
+A complete e-commerce for silver and gold jewelry, with a public store and an admin panel, built from scratch in about a month.
 
-<img src="https://streak-stats.demolab.com?user=nowaythefato&hide_border=true&background=0D1117&ring=00FF41&fire=00FF41&currStreakLabel=00FF41&currStreakNum=C9D1D9&sideNums=C9D1D9&sideLabels=00FF41&dates=8B949E&stroke=30363D" alt="Sequência de contribuições (streak) de nowaythefato" />
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/highlights-gr-acessorios-dark.svg"><img src="./assets/highlights-gr-acessorios-light.svg" width="100%" alt="~2,700 tests. 3D jewelry viewer."></picture></p>
 
-─────────────────────────────────────────────────────
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/title-tools-dark.svg"><img src="./assets/title-tools-light.svg" width="100%" alt="Tools of the trade"></picture></p>
 
-<!-- ── CONTACT ───────────────────────────────────────────────── -->
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tools-development-dark.svg"><img src="./assets/tools-development-light.svg" width="100%" alt="Development: React, Node.js, TypeScript, Docker."></picture></p>
 
-**`// contact`**
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tools-data-dark.svg"><img src="./assets/tools-data-light.svg" width="100%" alt="Data: PostgreSQL, MongoDB, Redis."></picture></p>
 
-[![GitHub](https://img.shields.io/badge/GitHub-0D1117?style=for-the-badge&logo=github&logoColor=00FF41)](https://github.com/nowaythefato)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0D1117?style=for-the-badge&logo=linkedin&logoColor=00FF41)](https://linkedin.com/in/arthur-henrique-351386213)
-[![Email](https://img.shields.io/badge/Email-0D1117?style=for-the-badge&logo=gmail&logoColor=00FF41)](mailto:artkkj@icloud.com)
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tools-cloud-dark.svg"><img src="./assets/tools-cloud-light.svg" width="100%" alt="Cloud on AWS: SQS, ECR, ECS, EC2, CloudFront, S3, CloudWatch."></picture></p>
 
-<br>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/title-activity-dark.svg"><img src="./assets/title-activity-light.svg" width="100%" alt="Activity"></picture></p>
 
-![Profile Views](https://komarev.com/ghpvc/?username=nowaythefato&color=00FF41&style=flat&label=TERMINAL+VISITS)
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nowaythefato/nowaythefato/output/activity-dark.svg"><img src="https://raw.githubusercontent.com/nowaythefato/nowaythefato/output/activity-light.svg" width="100%" alt="GitHub activity: contributions in the last 12 months, total contributions, current streak, longest streak and a contribution heat map."></picture></p>
 
-</div>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg"><img src="./assets/footer-light.svg" width="100%" alt="Let's build something together."></picture></p>
+
+[arthur.martins11@outlook.com](mailto:arthur.martins11@outlook.com) · [arthurmartins.twostack.com.br](https://arthurmartins.twostack.com.br)
