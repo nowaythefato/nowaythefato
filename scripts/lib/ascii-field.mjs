@@ -6,7 +6,9 @@ const CHARS = 'ABCDEFHJKLMNPRSTUVWXYZabcdefhijkmnoprstuvxz0123456789{}[]()<>/\\|
 const SIZE = 22;
 const STEP_X = 33;
 const STEP_Y = 34;
-const PHASES = 6;
+const BAND = 56; // width of one band of the wave, in units
+const STAGGER = 0.34; // seconds between neighbouring bands
+const WINDOW = 1.4; // seconds each band stays lit
 
 function random(seed) {
   let a = seed;
@@ -49,46 +51,63 @@ export function asciiField(svg, theme, { width, height, quietBelow, seed = 11 })
   const f = font('mono');
   const scale = SIZE / f.unitsPerEm;
 
-  const phases = Array.from({ length: PHASES }, () => new Map());
+  const lit = []; // characters that light up as the wave passes, keyed by band
+  const base = new Map(); // the static field, keyed by color and opacity
   for (let row = 0; row * STEP_Y + 24 < height; row++) {
     for (let col = 0; col * STEP_X + 14 < width; col++) {
       const x = 8 + col * STEP_X;
       const y = 24 + row * STEP_Y;
       const ch = CHARS[Math.floor(rand() * CHARS.length)];
-      const phase = Math.floor(rand() * PHASES);
+      rand(); // unused, but keeps every character where earlier builds put it
       const skip = rand() < 0.1;
       const edge = fade(Math.min(x, width - x - 13), 130) * fade(Math.min(y, height - y + 10), 64);
       if (skip || edge < 0.08) continue;
       const n = cluster(col * 0.27, row * 0.33);
       let level = n < 0.48 ? 0 : n < 0.62 ? 1 : n < 0.72 ? 2 : 3;
       if (y > quietBelow) level = 0;
-      const [color, base] = theme.glyphs[level];
-      const key = `${color}|${(Math.ceil(edge * 4) / 4) * base}`;
+      const [color, opacity] = theme.glyphs[level];
+      const edgeStep = Math.ceil(edge * 4) / 4;
       const id = svg.glyph('mono', f.charToGlyph(ch));
-      if (!phases[phase].has(key)) phases[phase].set(key, []);
-      phases[phase].get(key).push(`<use href="#${id}" x="${Math.round(x / scale)}" y="${Math.round(y / scale)}"/>`);
+      const use = `<use href="#${id}" x="${Math.round(x / scale)}" y="${Math.round(y / scale)}"/>`;
+
+      const key = `${color}|${num(edgeStep * opacity, 3)}`;
+      if (!base.has(key)) base.set(key, []);
+      base.get(key).push(use);
+
+      // Diagonal bands, so the wave sweeps from the top left to the bottom right.
+      // It lights up less where small text sits.
+      const band = Math.floor((x + y * 0.8) / BAND);
+      const peak = num(edgeStep * (y > quietBelow ? 0.26 : 0.8), 2);
+      if (!lit[band]) lit[band] = new Map();
+      if (!lit[band].has(peak)) lit[band].set(peak, []);
+      lit[band].get(peak).push(use);
     }
   }
 
-  const groups = phases
-    .map((styles, phase) => {
-      const inner = [...styles]
-        .map(([key, uses]) => {
-          const [color, opacity] = key.split('|');
-          return `<g fill="${color}" fill-opacity="${num(Number(opacity), 3)}">${uses.join('')}</g>`;
-        })
-        .join('');
-      return `<g class="a a${phase}">${inner}</g>`;
+  const field = [...base]
+    .map(([key, uses]) => {
+      const [color, opacity] = key.split('|');
+      return `<g fill="${color}" fill-opacity="${opacity}">${uses.join('')}</g>`;
     })
     .join('');
+  const wave = lit
+    .map((peaks, band) =>
+      peaks
+        ? `<g class="w w${band}">${[...peaks].map(([peak, uses]) => `<g fill-opacity="${peak}">${uses.join('')}</g>`).join('')}</g>`
+        : '',
+    )
+    .join('');
 
-  // Each animation starts and ends on the same value, so the loop has no jump.
-  const timing = [[4.5, 0], [5.5, -1.5], [6.5, -3.5], [5, -2.5], [6, -4.5], [7, -1]];
+  // The wave is a conveyor: the cycle is exactly the time the front needs to cross every band, so
+  // as one pass ends the next one is already starting and there is no pause. Every band runs the
+  // same cycle, so the loop has no jump. Negative delays put the wave mid-flight on the first frame.
+  const cycle = lit.length * STAGGER;
+  const pct = (seconds) => num((seconds / cycle) * 100, 1);
   svg.css +=
-    '.a{animation:breathe 6s ease-in-out infinite}' +
-    timing.map(([dur, delay], i) => `.a${i}{animation-duration:${dur}s;animation-delay:${delay}s}`).join('') +
-    '@keyframes breathe{0%,100%{opacity:1}50%{opacity:.08}}' +
-    '@media (prefers-reduced-motion:reduce){.a{animation:none}}';
+    `.w{opacity:0;animation:wave ${num(cycle, 2)}s ease-in-out infinite}` +
+    lit.map((peaks, band) => (peaks ? `.w${band}{animation-delay:${num(band * STAGGER - cycle * 1.5, 2)}s}` : '')).join('') +
+    `@keyframes wave{0%{opacity:0}${pct(WINDOW * 0.36)}%{opacity:1}${pct(WINDOW)}%,100%{opacity:0}}` +
+    '@media (prefers-reduced-motion:reduce){.w{animation:none}}';
 
-  return `<g transform="scale(${num(scale, 5)})">${groups}</g>`;
+  return `<g transform="scale(${num(scale, 5)})">${field}<g fill="${theme.accentInk}">${wave}</g></g>`;
 }

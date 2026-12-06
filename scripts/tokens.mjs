@@ -18,7 +18,6 @@ export const themes = {
     accentInk: '#e2575f',
     accentSoft: '#e2575f1f',
     onAccent: '#fff4f0',
-    glow: 0.34,
     // ASCII field: [color, opacity], faintest first
     glyphs: [['#a8323b', 0.22], ['#a8323b', 0.38], ['#e2575f', 0.28], ['#e2575f', 0.46]],
     // Contribution heat map: empty day, then four levels
@@ -38,7 +37,6 @@ export const themes = {
     accentInk: '#8e1b22',
     accentSoft: '#8e1b2214',
     onAccent: '#fff4f0',
-    glow: 0.14,
     glyphs: [['#5b1a20', 0.09], ['#5b1a20', 0.15], ['#8e1b22', 0.24], ['#8e1b22', 0.38]],
     heat: ['#ebe6db', '#dfb5b1', '#c4767a', '#a8434a', '#8e1b22'],
   },
